@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f8fafc;
+  color: #0f172a;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Dark mode override */
+.dark body {
+  background-color: #05070d;
+  color: #f1f5f9;
+}
+
+/* Luminous Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Subtle Architectural Grid Pattern */
+.motion-grid-bg {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.dark .motion-grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Ethereal Iridescent Ambient Mesh */
+.iridescent-mesh {
+  background: radial-gradient(circle at 15% 20%, rgba(224, 242, 254, 0.8), transparent 45%),
+              radial-gradient(circle at 85% 30%, rgba(238, 242, 255, 0.8), transparent 40%),
+              radial-gradient(circle at 50% 80%, rgba(243, 232, 255, 0.6), transparent 50%);
+}
+
+.dark .iridescent-mesh {
+  background: radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08), transparent 45%),
+              radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.08), transparent 40%),
+              radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.05), transparent 50%);
+}
+
+/* Split Flap 3D Geometry */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Mechanical Split Flap Luxury Physical Shadow */
+.flap-tile-light {
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 8px 20px -4px rgba(15, 23, 42, 0.25);
+}
+
+.flap-tile-dark {
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+    0 8px 20px -4px rgba(0, 0, 0, 0.7);
+}
+
+/* Motion Card Hover Glow */
+.motion-card {
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.motion-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Infinite Smooth Company Marquee */
+@keyframes marquee-left {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 32s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee-left,
+.marquee-wrapper:hover .animate-marquee-right {
+  animation-play-state: paused;
+}

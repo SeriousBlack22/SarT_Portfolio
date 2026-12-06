@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>sarT | Elite AI &amp; Agentic Automation and Enterprise IT Consulting</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS with Forms and Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#fcf3ff",
+            "primary-fixed-dim": "#00dbe9",
+            "on-primary": "#00363a",
+            "surface-container-low": "#181b25",
+            "tertiary-container": "#e8d0ff",
+            "inverse-on-surface": "#2c303a",
+            "surface-container-lowest": "#0a0e17",
+            "primary": "#dbfcff",
+            "on-background": "#dfe2ef",
+            "on-secondary-fixed": "#23005c",
+            "surface-container": "#1c1f29",
+            "outline-variant": "#3b494b",
+            "on-error": "#690005",
+            "on-error-container": "#ffdad6",
+            "surface": "#0f131c",
+            "surface-container-high": "#262a34",
+            "primary-container": "#00f0ff",
+            "on-secondary-container": "#c4abff",
+            "on-surface-variant": "#b9cacb",
+            "on-secondary": "#3c0091",
+            "on-primary-fixed": "#002022",
+            "background": "#0f131c",
+            "on-tertiary-fixed": "#2b0052",
+            "surface-container-highest": "#31353f",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed-variant": "#6600b7",
+            "inverse-primary": "#006970",
+            "secondary-fixed": "#e9ddff",
+            "on-tertiary-container": "#8031d1",
+            "on-primary-container": "#006970",
+            "outline": "#849495",
+            "tertiary-fixed-dim": "#dbb8ff",
+            "primary-fixed": "#7df4ff",
+            "on-tertiary": "#470083",
+            "secondary-fixed-dim": "#d0bcff",
+            "on-secondary-fixed-variant": "#5516be",
+            "secondary-container": "#571bc1",
+            "surface-dim": "#0f131c",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#efdbff",
+            "surface-tint": "#00dbe9",
+            "on-surface": "#dfe2ef",
+            "on-primary-fixed-variant": "#004f54",
+            "secondary": "#d0bcff",
+            "inverse-surface": "#dfe2ef",
+            "surface-variant": "#31353f",
+            "surface-bright": "#353943"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-xs": "0.25rem",
+            "margin-tablet": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-2xl": "4rem",
+            "gutter": "1.5rem",
+            "margin": "4rem",
+            "space-3xl": "6rem"
+          },
+          "fontFamily": {
+            "telemetry-splitflap": ["JetBrains Mono"],
+            "display-mobile": ["Space Grotesk"],
+            "display": ["Space Grotesk"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "caption": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-mono": ["JetBrains Mono"]
+          },
+          "fontSize": {
+            "telemetry-splitflap": ["1.25rem", { "lineHeight": "1.5rem", "letterSpacing": "0.1em", "fontWeight": "700" }],
+            "display-mobile": ["2.75rem", { "lineHeight": "3.125rem", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "display": ["4.5rem", { "lineHeight": "4.75rem", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+            "headline-md": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.03em", "fontWeight": "600" }],
+            "headline-sm": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "caption": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "label-mono": ["0.8125rem", { "lineHeight": "1rem", "letterSpacing": "0.06em", "fontWeight": "500" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    /* CAD Grid Background Effect */
+    .cad-matrix-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(59, 73, 75, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 73, 75, 0.15) 1px, transparent 1px);
+    }
+    
+    /* Radial Cyber Glow Backdrops */
+    .glow-cyan-sphere {
+      background: radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.12) 0%, rgba(13, 18, 31, 0) 70%);
+    }
+
+    .glow-violet-sphere {
+      background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.12) 0%, rgba(13, 18, 31, 0) 70%);
+    }
+
+    /* Mechanical Split Flap Visual Details */
+    .split-flap-segment {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+    .split-flap-segment::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: #090d16;
+      border-top: 1px solid rgba(0, 0, 0, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 20;
+    }
+
+    /* Pulse animation */
+    @keyframes cyber-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 6px #00f0ff); }
+      50% { opacity: 0.4; transform: scale(0.9); filter: drop-shadow(0 0 2px #00f0ff); }
+    }
+    .animate-cyber-pulse {
+      animation: cyber-pulse 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface antialiased selection:bg-primary-container selection:text-surface-container-lowest relative overflow-x-hidden min-h-screen">
+<!-- Ambient CAD Background & Perspective Depth -->
+<div class="fixed inset-0 pointer-events-none z-0 cad-matrix-grid opacity-75"></div>
+<div class="fixed top-0 left-1/4 w-[650px] h-[550px] glow-cyan-sphere pointer-events-none z-0 filter blur-3xl"></div>
+<div class="fixed top-1/3 right-10 w-[700px] h-[600px] glow-violet-sphere pointer-events-none z-0 filter blur-3xl"></div>
+<!-- ==================== TOP NAVIGATION BAR (Shared Component Anchor) ==================== -->
+<header class="docked full-width top-0 sticky z-50 bg-surface/70 backdrop-blur-md border-b border-outline-variant/30 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<div class="flex justify-between items-center w-full px-6 md:px-16 max-w-[1440px] mx-auto h-20">
+<!-- Brand Logo -->
+<a class="flex items-center gap-3 group" href="#">
+<div class="w-10 h-10 rounded border border-primary-container/40 bg-surface-container flex items-center justify-center relative overflow-hidden group-hover:border-primary-container transition-colors duration-300">
+<div class="absolute inset-0 bg-primary-container/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary-container text-headline-sm" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<span class="font-display text-headline-sm tracking-tight text-primary-container uppercase font-bold">sarT</span>
+<span class="hidden lg:inline-block font-label-mono text-caption text-outline uppercase tracking-wider pl-2 border-l border-outline-variant/40">Autonomous Systems</span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-primary-container border-b-2 border-primary-container pb-1 font-label-mono text-label-mono uppercase tracking-wider" href="#capabilities">Capabilities</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-label-mono uppercase tracking-wider transition-colors duration-200" href="#architecture">Architecture</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-label-mono uppercase tracking-wider transition-colors duration-200" href="#deployments">Deployments</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-label-mono uppercase tracking-wider transition-colors duration-200" href="#leadership">Leadership</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-label-mono uppercase tracking-wider transition-colors duration-200" href="#telemetry">Telemetry</a>
+</nav>
+<!-- Trailing Action & Status Pill -->
+<div class="flex items-center gap-4">
+<!-- Live Status Pill -->
+<div class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full border border-secondary-container/50 bg-surface-container/60 backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-cyber-pulse"></span>
+<span class="font-label-mono text-caption text-on-surface-variant tracking-wider">AVAILABLE FOR DEPLOYMENT</span>
+</div>
+<!-- Trailing Primary Action Button -->
+<a class="relative group overflow-hidden px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-headline-sm text-body-md font-semibold hover:shadow-[0_0_24px_rgba(0,240,255,0.6)] transition-all duration-300 active:scale-[0.98]" href="#consultation">
+<span class="flex items-center gap-2 relative z-10 text-surface-container-lowest font-bold">
+<span>Book Consultation</span>
+<span class="material-symbols-outlined text-body-md">arrow_forward</span>
+</span>
+</a>
+</div>
+</div>
+</header>
+<main class="relative z-10">
+<!-- ==================== HERO SECTION ==================== -->
+<section class="relative pt-16 pb-24 md:pt-24 md:pb-32 px-6 md:px-16 max-w-[1440px] mx-auto overflow-hidden">
+<!-- Breadcrumb / Telemetry Monospace Tag -->
+<div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded border border-outline-variant/40 bg-surface-container-low/80 backdrop-blur-md mb-8">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-caption text-primary tracking-widest uppercase">
+          NEXT-GEN AI AUTOMATION &amp; ENTERPRISE ARCHITECTURE // PROTOCOL v4.8
+        </span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Left Hero Copy & Split-Flap Array -->
+<div class="lg:col-span-8 flex flex-col space-y-6">
+<h1 class="text-on-surface font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold tracking-tight">
+            ENGINEERING THE FUTURE OF
+          </h1>
+<!-- Mechanical Split-Flap Display Component -->
+<div class="p-3 md:p-4 rounded-xl border border-outline-variant/60 bg-surface-container-lowest/90 backdrop-blur-xl shadow-2xl relative">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant/30 mb-3 text-caption font-label-mono text-on-surface-variant">
+<span class="flex items-center gap-2">
+<span class="w-2 h-2 rounded bg-primary-container"></span>
+                ARRAY_STATE: SYNCHRONIZED
+              </span>
+<span class="tracking-widest text-primary-fixed-dim">FLAP_CYCLE: 1800ms</span>
+</div>
+<!-- Flap Board Screen -->
+<div class="bg-surface-dim rounded border border-outline-variant/40 p-4 md:p-6 overflow-hidden">
+<div class="flex flex-col gap-2" id="splitflap-container">
+<!-- Primary Mechanical Cell -->
+<div class="split-flap-segment bg-surface-container-high rounded px-4 py-3 md:py-4 flex items-center justify-between border-t border-primary-container/20">
+<span class="font-telemetry-splitflap text-telemetry-splitflap md:text-headline-md text-primary-container tracking-wider uppercase font-bold drop-shadow-[0_0_12px_rgba(0,240,255,0.4)]" id="splitflap-text">
+                    AUTONOMOUS AI AGENTS
+                  </span>
+<span class="material-symbols-outlined text-outline text-body-md">lock</span>
+</div>
+</div>
+</div>
+<!-- Mechanical Bezel Screw Fasteners -->
+<div class="flex justify-between items-center pt-3 text-caption font-label-mono text-outline px-1">
+<span>MODULE #880-SRT</span>
+<div class="flex gap-2">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+<span>RELIABILITY: 99.999%</span>
+</div>
+</div>
+<!-- Hero Subtitle -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed pt-2">
+            We engineer multi-agent autonomous frameworks, modernize legacy cloud architectures, and empower elite tech talent with real-time enterprise support and interview mastery.
+          </p>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center gap-4 pt-4">
+<a class="px-7 py-4 rounded bg-primary-container text-surface-container-lowest font-headline-sm text-body-md font-bold hover:shadow-[0_0_30px_rgba(0,240,255,0.7)] transition-all duration-300 flex items-center gap-3" href="#consultation">
+<span>Initialize Project</span>
+<span class="material-symbols-outlined text-body-md">bolt</span>
+</a>
+<a class="px-6 py-4 rounded border border-primary-container/30 bg-primary-container/5 hover:bg-primary-container/10 hover:border-primary-container text-primary-container font-headline-sm text-body-md font-medium transition-all duration-200 flex items-center gap-2" href="#capabilities">
+<span>[ Explore Capabilities ]</span>
+<span class="material-symbols-outlined text-body-sm">hub</span>
+</a>
+</div>
+</div>
+<!-- Right Side: Live Computational Telemetry Pod -->
+<div class="lg:col-span-4">
+<div class="p-6 rounded-xl border border-secondary/20 bg-surface-container/70 backdrop-blur-xl relative overflow-hidden shadow-2xl">
+<div class="absolute -right-12 -top-12 w-40 h-40 bg-secondary-container/20 rounded-full blur-2xl"></div>
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/30 mb-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-headline-sm">monitoring</span>
+<span class="font-headline-sm text-body-md text-on-surface font-semibold">Orchestration Mesh</span>
+</div>
+<span class="px-2 py-0.5 rounded text-caption font-label-mono bg-secondary-container text-secondary-fixed">LIVE</span>
+</div>
+<!-- Terminal Telemetry Feed -->
+<div class="font-label-mono text-caption space-y-3.5 text-on-surface-variant">
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span class="text-outline">Active Agent Clusters</span>
+<span class="text-primary font-bold">420+ Swarms</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span class="text-outline">Global Execution Latency</span>
+<span class="text-primary-container font-bold">12ms avg</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span class="text-outline">Zero-Trust Encryption</span>
+<span class="text-secondary font-bold">Quantum-Safe</span>
+</div>
+<div class="flex justify-between items-center py-1 border-b border-outline-variant/20">
+<span class="text-outline">Memory Ingestion</span>
+<span class="text-on-surface font-bold">8.4 TB / min</span>
+</div>
+<div class="flex justify-between items-center py-1">
+<span class="text-outline">Security Integrity</span>
+<span class="text-primary-fixed-dim font-bold">99.99%</span>
+</div>
+</div>
+<!-- Micro Visualizer Graph -->
+<div class="mt-6 pt-4 border-t border-outline-variant/30">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-mono text-caption text-outline">AGENT CAPACITY LOAD</span>
+<span class="font-label-mono text-caption text-primary">82%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded overflow-hidden">
+<div class="bg-gradient-to-r from-primary-container to-secondary h-full rounded" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetry Ticker Ribbon -->
+<div class="mt-16 py-3 px-6 rounded-lg border border-outline-variant/30 bg-surface-container-low/50 backdrop-blur-md flex flex-wrap items-center justify-between gap-4 font-label-mono text-caption text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container text-body-sm">sensors</span>
+<span>CLUSTER NODES: <strong class="text-on-surface">ONLINE (US-EAST, EU-CENTRAL, AP-SOUTH)</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-fixed-dim"></span>
+<span>AUTONOMOUS CODE HEALING: <strong class="text-primary">ENGAGED</strong></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-secondary">SYSTEM TIME:</span>
+<span class="text-on-surface" id="telemetry-timestamp">2025.10.24 // 14:32:08 UTC</span>
+</div>
+</div>
+</section>
+<!-- ==================== ENTERPRISE PROOF & METRICS ==================== -->
+<section class="py-16 border-y border-outline-variant/20 bg-surface-container-lowest/60">
+<div class="px-6 md:px-16 max-w-[1440px] mx-auto">
+<!-- Metrics Counter Grid -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+<!-- Metric 1 -->
+<div class="p-6 rounded-lg border border-outline-variant/30 bg-surface-container/40">
+<span class="font-label-mono text-caption text-primary-container tracking-wider">PROJECT VELOCITY</span>
+<div class="font-display text-headline-lg font-bold text-on-surface mt-2 mb-1">100+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Deployments: Autonomous agent pipelines, fine-tuned SLMs, and cloud refactors.</p>
+</div>
+<!-- Metric 2 -->
+<div class="p-6 rounded-lg border border-outline-variant/30 bg-surface-container/40">
+<span class="font-label-mono text-caption text-secondary tracking-wider">PARTNER NETWORK</span>
+<div class="font-display text-headline-lg font-bold text-on-surface mt-2 mb-1">14+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global Enterprise Clients across energy, aerospace, manufacturing, and fintech.</p>
+</div>
+<!-- Metric 3 -->
+<div class="p-6 rounded-lg border border-outline-variant/30 bg-surface-container/40">
+<span class="font-label-mono text-caption text-primary-fixed tracking-wider">CAREER TRACK RECORD</span>
+<div class="font-display text-headline-lg font-bold text-on-surface mt-2 mb-1">99.4%</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">First-pass interview success rate for candidates coached through sarT mastery tracks.</p>
+</div>
+<!-- Metric 4 -->
+<div class="p-6 rounded-lg border border-outline-variant/30 bg-surface-container/40">
+<span class="font-label-mono text-caption text-tertiary-container tracking-wider">MEASURABLE VALUE</span>
+<div class="font-display text-headline-lg font-bold text-on-surface mt-2 mb-1">$42M+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Documented annual operational cost reductions generated across our portfolio clients.</p>
+</div>
+</div>
+<!-- Trusted By Logos / Corporate Affiliations -->
+<div class="flex flex-col md:flex-row items-center justify-between gap-8 pt-6 border-t border-outline-variant/20">
+<span class="font-label-mono text-caption text-outline uppercase tracking-wider whitespace-nowrap">
+            TRUSTED BY ARCHITECTS AT
+          </span>
+<div class="flex flex-wrap items-center justify-center md:justify-end gap-8 md:gap-12 opacity-80">
+<div class="flex items-center gap-2 font-display text-headline-sm font-semibold tracking-wider text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-headline-sm">oil_barrel</span> Shell
+            </div>
+<div class="flex items-center gap-2 font-display text-headline-sm font-semibold tracking-wider text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-headline-sm">deployed_code</span> Wipro
+            </div>
+<div class="flex items-center gap-2 font-display text-headline-sm font-semibold tracking-wider text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-headline-sm">precision_manufacturing</span> Swagelok
+            </div>
+<div class="flex items-center gap-2 font-display text-headline-sm font-semibold tracking-wider text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-headline-sm">cloud_done</span> Cognizant
+            </div>
+<div class="flex items-center gap-2 font-display text-headline-sm font-semibold tracking-wider text-on-surface-variant hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined text-headline-sm">cloud</span> AWS Partner
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== CORE SERVICES BENTO GRID (4 Pillars) ==================== -->
+<section class="py-24 px-6 md:px-16 max-w-[1440px] mx-auto" id="capabilities">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-outline-variant/30 bg-surface-container-low mb-3">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-caption text-primary tracking-wider uppercase">ARCHITECTURAL DOMAINS</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">The 4 Strategic Pillars</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          End-to-end technical superiority designed for Fortune-tier production demands and elite career outcomes.
+        </p>
+</div>
+<!-- Bento Grid Container -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
+<!-- Bento Card 1: Agentic AI & Autonomous Workflows (Large Column) -->
+<div class="lg:col-span-7 p-8 rounded-xl border border-primary-container/20 bg-surface-container/60 backdrop-blur-xl relative overflow-hidden group hover:border-primary-container/60 transition-all duration-300">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/5 rounded-full blur-3xl group-hover:bg-primary-container/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-headline-sm">smart_toy</span>
+</div>
+<span class="font-label-mono text-caption px-2.5 py-1 rounded border border-outline-variant/40 bg-surface-dim text-primary">PILLAR_01</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-3">Agentic AI &amp; Autonomous Workflows</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Architecting self-orchestrating, multi-agent frameworks that perform non-deterministic enterprise workloads. From stateful tool-calling swarms to real-time RAG pipelines and self-healing CI/CD loops.
+          </p>
+<!-- Code Snippet / Terminal Micro-UI -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded p-4 mb-6 font-label-mono text-caption text-on-surface-variant">
+<div class="flex items-center justify-between text-outline pb-2 mb-2 border-b border-outline-variant/20">
+<span>agent_graph.py</span>
+<span class="text-primary-container">ACTIVE_RUNTIME</span>
+</div>
+<p class="text-primary-fixed-dim">class SwarmOrchestrator(LangGraphRuntime):</p>
+<p class="pl-4 text-on-surface">def route_execution_task(self, prompt, memory_bus):</p>
+<p class="pl-8 text-on-surface-variant">return await multi_agent_consensus(consensus_threshold=0.98)</p>
+</div>
+<!-- Tech Tags -->
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">LangGraph</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">AutoGen</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">LlamaIndex</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">Vector DBs</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">PyTorch</span>
+</div>
+</div>
+<!-- Bento Card 2: Enterprise IT Consulting & Cloud (Standard Column) -->
+<div class="lg:col-span-5 p-8 rounded-xl border border-secondary/20 bg-surface-container/60 backdrop-blur-xl relative overflow-hidden group hover:border-secondary transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded bg-secondary-container/20 border border-secondary/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-headline-sm">dns</span>
+</div>
+<span class="font-label-mono text-caption px-2.5 py-1 rounded border border-outline-variant/40 bg-surface-dim text-secondary">PILLAR_02</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-3">Enterprise IT &amp; Cloud Modernization</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Refactoring monolithic architectures into zero-trust Kubernetes microservices. We build resilient, high-throughput cloud environments that never fail.
+          </p>
+<div class="space-y-2 mb-6 font-body-sm text-body-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-body-md">check_circle</span>
+<span>Zero-Downtime Multi-Region Kubernetes</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-body-md">check_circle</span>
+<span>Sub-millisecond Event Streaming with Kafka</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-body-md">check_circle</span>
+<span>SOC2 &amp; FedRAMP Cloud Hardening</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-secondary">AWS EKS</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-secondary">Terraform</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-secondary">Istio Mesh</span>
+</div>
+</div>
+<!-- Bento Card 3: Live 1-on-1 Job Support -->
+<div class="lg:col-span-5 p-8 rounded-xl border border-outline-variant/40 bg-surface-container/60 backdrop-blur-xl relative overflow-hidden group hover:border-outline transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary-fixed-dim">
+<span class="material-symbols-outlined text-headline-sm">support_agent</span>
+</div>
+<span class="font-label-mono text-caption px-2.5 py-1 rounded border border-outline-variant/40 bg-surface-dim text-on-surface-variant">PILLAR_03</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-3">Live 1-on-1 Job Support</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Real-time, over-the-shoulder engineering assistance for deployed developers handling high-stakes corporate deliverables, distributed bugs, and production incidents.
+          </p>
+<div class="p-3 bg-surface-container-lowest/80 rounded border border-outline-variant/30 flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="font-label-mono text-caption text-on-surface">Architect Standby: 12 Min SLA</span>
+</div>
+<span class="text-caption font-label-mono text-outline">ENCRYPTED SCREEN-SHARE</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">Sprint Escalations</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">Hotfix Pair-Programming</span>
+</div>
+</div>
+<!-- Bento Card 4: Tech Interview Cracking Program -->
+<div class="lg:col-span-7 p-8 rounded-xl border border-primary-container/20 bg-surface-container/60 backdrop-blur-xl relative overflow-hidden group hover:border-primary-container/50 transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded bg-primary-container/10 border border-primary-container/30 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-headline-sm">military_tech</span>
+</div>
+<span class="font-label-mono text-caption px-2.5 py-1 rounded border border-outline-variant/40 bg-surface-dim text-primary">PILLAR_04</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-bold text-on-surface mb-3">Tech Interview Cracking Mastery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+            Intensive conditioning conducted by active Senior and Principal engineers. We prepare candidates for Staff-level System Design, complex algorithmic rounds, and multi-tier executive offer negotiations.
+          </p>
+<div class="grid grid-cols-3 gap-3 mb-6 font-label-mono text-caption">
+<div class="p-3 bg-surface-container-lowest rounded border border-outline-variant/20 text-center">
+<div class="text-primary-container font-bold text-headline-sm mb-1">500+</div>
+<div class="text-outline">Engineers Placed</div>
+</div>
+<div class="p-3 bg-surface-container-lowest rounded border border-outline-variant/20 text-center">
+<div class="text-secondary font-bold text-headline-sm mb-1">$220k+</div>
+<div class="text-outline">Avg Comp Lift</div>
+</div>
+<div class="p-3 bg-surface-container-lowest rounded border border-outline-variant/20 text-center">
+<div class="text-tertiary-container font-bold text-headline-sm mb-1">100%</div>
+<div class="text-outline">Mock Fidelity</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">System Design</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">Concurrency</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">FAANG Playbook</span>
+<span class="px-2.5 py-1 rounded bg-surface-container-high text-caption font-label-mono text-primary">Offer Maximization</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== FEATURED ENTERPRISE DEPLOYMENTS ==================== -->
+<section class="py-24 border-t border-outline-variant/20 bg-surface-container-lowest/80" id="deployments">
+<div class="px-6 md:px-16 max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-outline-variant/30 bg-surface-container-low mb-3">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-mono text-caption text-secondary tracking-wider uppercase">CASE ARCHIVES</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Proven Enterprise Engagements</h2>
+</div>
+<span class="font-label-mono text-caption text-outline">SEC_CLEARANCE: UNRESTRICTED</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Project 1: Shell -->
+<div class="p-6 rounded-xl border border-outline-variant/40 bg-surface-container/50 backdrop-blur-md flex flex-col justify-between hover:border-primary-container/60 transition-all duration-300">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/20 mb-4">
+<span class="font-label-mono text-caption text-primary">PROJECT_ALPHA // DEEPWELL</span>
+<span class="material-symbols-outlined text-outline">oil_barrel</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-2">Shell Global</h3>
+<div class="text-caption font-label-mono text-secondary mb-3">Autonomous Drilling Telemetry Agent</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+                Deployed edge-based multi-agent telemetry sensors processing 100k IoT parameters/sec on deepwater rigs to predict subsea mechanical fatigue.
+              </p>
+<!-- Metric Badge -->
+<div class="p-3 rounded bg-surface-dim border border-primary-container/20 mb-6">
+<span class="font-label-mono text-caption text-outline">ANNUAL IMPACT:</span>
+<div class="font-display text-headline-sm font-bold text-primary-container">$14M Prevented Downtime</div>
+</div>
+</div>
+<div>
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">IoT Edge</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">Time-Series Transformers</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">K8s</span>
+</div>
+<a class="w-full py-2.5 rounded border border-outline-variant/50 hover:border-primary-container text-center block font-label-mono text-caption text-on-surface hover:text-primary-container transition-colors" href="#consultation">
+                [ Inspect Architectural Spec ]
+              </a>
+</div>
+</div>
+<!-- Project 2: Wipro -->
+<div class="p-6 rounded-xl border border-outline-variant/40 bg-surface-container/50 backdrop-blur-md flex flex-col justify-between hover:border-secondary transition-all duration-300">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/20 mb-4">
+<span class="font-label-mono text-caption text-secondary">PROJECT_BETA // SENTINEL</span>
+<span class="material-symbols-outlined text-outline">terminal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-2">Wipro Technologies</h3>
+<div class="text-caption font-label-mono text-primary mb-3">Multi-Agent Code Review &amp; CI/CD Guard</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+                Integrated autonomous code validation agents inside GitLab enterprise pipelines for 2,400+ engineers, executing context-aware security linters.
+              </p>
+<!-- Metric Badge -->
+<div class="p-3 rounded bg-surface-dim border border-secondary/20 mb-6">
+<span class="font-label-mono text-caption text-outline">DEFECT REDUCTION:</span>
+<div class="font-display text-headline-sm font-bold text-secondary">70% Integration Regressions</div>
+</div>
+</div>
+<div>
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">Claude 3.5</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">AST Parsing</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">Docker Swarm</span>
+</div>
+<a class="w-full py-2.5 rounded border border-outline-variant/50 hover:border-secondary text-center block font-label-mono text-caption text-on-surface hover:text-secondary transition-colors" href="#consultation">
+                [ Inspect Architectural Spec ]
+              </a>
+</div>
+</div>
+<!-- Project 3: Swagelok -->
+<div class="p-6 rounded-xl border border-outline-variant/40 bg-surface-container/50 backdrop-blur-md flex flex-col justify-between hover:border-tertiary-container transition-all duration-300">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/20 mb-4">
+<span class="font-label-mono text-caption text-tertiary-container">PROJECT_GAMMA // ORBIT</span>
+<span class="material-symbols-outlined text-outline">hub</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-2">Swagelok Manufacturing</h3>
+<div class="text-caption font-label-mono text-primary-fixed-dim mb-3">Predictive Component Supply Mesh</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+                Graph neural network agents analyzing real-time global trade disruptions to calculate component substitution routes with 99.8% precision.
+              </p>
+<!-- Metric Badge -->
+<div class="p-3 rounded bg-surface-dim border border-tertiary-container/20 mb-6">
+<span class="font-label-mono text-caption text-outline">SUPPLY PRESERVATION:</span>
+<div class="font-display text-headline-sm font-bold text-tertiary-container">4.2x Faster Allocation</div>
+</div>
+</div>
+<div>
+<div class="flex flex-wrap gap-1.5 mb-6">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">Neo4j</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">LangChain</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-caption font-label-mono text-on-surface-variant">AWS Sagemaker</span>
+</div>
+<a class="w-full py-2.5 rounded border border-outline-variant/50 hover:border-tertiary-container text-center block font-label-mono text-caption text-on-surface hover:text-tertiary-container transition-colors" href="#consultation">
+                [ Inspect Architectural Spec ]
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== TECH STACK & AGENTIC ECOSYSTEM ==================== -->
+<section class="py-24 px-6 md:px-16 max-w-[1440px] mx-auto" id="architecture">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-outline-variant/30 bg-surface-container-low mb-3">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-caption text-primary tracking-wider uppercase">CORE COMPETENCIES</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">The sarT Sovereign Tech Stack</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-4">
+          No fragile prototypes. We only operationalize foundational models and battle-tested distributed infrastructure.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Category 1: Models & Cognitive Layer -->
+<div class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/50">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/20">
+<span class="material-symbols-outlined text-primary-container">psychology</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Cognitive Engines</h3>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">Claude 3.5 Sonnet</div>
+<div class="font-caption text-caption text-outline">Complex reasoning &amp; Code Synthesis</div>
+</div>
+<span class="font-label-mono text-caption text-primary-container">OPTIMAL</span>
+</div>
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">GPT-4o &amp; o1 Models</div>
+<div class="font-caption text-caption text-outline">Multimodal agent tool ingestion</div>
+</div>
+<span class="font-label-mono text-caption text-primary">FAST</span>
+</div>
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">Llama 3.3 70B (Private)</div>
+<div class="font-caption text-caption text-outline">On-premise zero data egress hosting</div>
+</div>
+<span class="font-label-mono text-caption text-secondary">AIRGAPPED</span>
+</div>
+</div>
+</div>
+<!-- Category 2: Agent Orchestration & RAG -->
+<div class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/50">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/20">
+<span class="material-symbols-outlined text-secondary">schema</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Orchestration &amp; State</h3>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">LangGraph &amp; AutoGen</div>
+<div class="font-caption text-caption text-outline">Cyclic graphs &amp; human-in-the-loop</div>
+</div>
+<span class="font-label-mono text-caption text-secondary">CORE</span>
+</div>
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">Pinecone &amp; Qdrant</div>
+<div class="font-caption text-caption text-outline">Hybrid sparse/dense vector search</div>
+</div>
+<span class="font-label-mono text-caption text-primary">SUB-10MS</span>
+</div>
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">Redis Vector Memory</div>
+<div class="font-caption text-caption text-outline">Episodic and working memory fabric</div>
+</div>
+<span class="font-label-mono text-caption text-tertiary-container">IN-RAM</span>
+</div>
+</div>
+</div>
+<!-- Category 3: Enterprise Infra & Reliability -->
+<div class="p-6 rounded-xl border border-outline-variant/30 bg-surface-container/50">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/20">
+<span class="material-symbols-outlined text-tertiary-fixed">cloud_sync</span>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface">Cloud &amp; Production</h3>
+</div>
+<div class="space-y-4">
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">Kubernetes &amp; Istio</div>
+<div class="font-caption text-caption text-outline">Microservice mesh with mTLS</div>
+</div>
+<span class="font-label-mono text-caption text-primary-fixed-dim">HA-MULTI</span>
+</div>
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">Terraform &amp; Pulumi</div>
+<div class="font-caption text-caption text-outline">Reproducible immutable clouds</div>
+</div>
+<span class="font-label-mono text-caption text-secondary">IaC</span>
+</div>
+<div class="p-3 bg-surface-dim rounded border border-outline-variant/20 flex items-center justify-between">
+<div>
+<div class="font-label-mono text-body-md font-bold text-on-surface">Datadog &amp; OpenTelemetry</div>
+<div class="font-caption text-caption text-outline">Token cost and latency tracing</div>
+</div>
+<span class="font-label-mono text-caption text-primary">AUDITED</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== LEADERSHIP & EXECUTIVE TEAM ==================== -->
+<section class="py-24 border-t border-outline-variant/20 bg-surface-container-lowest/60" id="leadership">
+<div class="px-6 md:px-16 max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-outline-variant/30 bg-surface-container-low mb-3">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-mono text-caption text-primary tracking-wider uppercase">PRINCIPALS</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Executive Engineering Leads</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+            Direct access to architects who build systems that operate at planetary scale.
+          </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Leader 1: Aman Gupta -->
+<div class="p-6 rounded-xl border border-primary-container/20 bg-surface-container/40 backdrop-blur-md relative overflow-hidden group hover:border-primary-container transition-all">
+<div class="w-24 h-24 rounded-lg bg-surface-container-highest border border-primary-container/40 flex items-center justify-center mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A cinematic cyberpunk portrait of Aman Gupta, Co-Founder of sarT, set in an obsidian high-tech research laboratory. He is illuminated by crisp electric cyan and deep violet rim lights, wearing sleek minimalist tech attire with subtle architectural wireframe reflections in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM3tGA2yRtipkRb6NGpszODtszVZEX3KQXTG6NyhzoiXp5QF1RNB5jL4N54iOgqCnS6AjmU1RWM6wOXVTxa44YUdmZT44RiqitB-oNw560AteIMDPc3Zxq0FdEmSv_d1mGYQlNyJkzJicBLmLY6jpF9JyM41LVtaPRIv1-PO7ceqXR07dafbRWAzIXfZbEzzk_lnidAFR8LYewqUBfXcK-B2BvwUb0TBIguK5MrtmesN76oBJaFm_cySnNbfqo83OIWIylyED6Unxg"/>
+<div class="absolute inset-0 bg-primary-container/10"></div>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Aman Gupta</h3>
+<span class="font-label-mono text-caption text-primary-container">CO-FOUNDER</span>
+</div>
+<div class="font-label-mono text-caption text-primary mb-4">Head of AI Systems</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+              Ex-Senior AI Architect. Specializes in multi-agent swarm synthesis, cognitive architectures, and deterministic evaluation frameworks for commercial LLM deployments.
+            </p>
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-mono text-caption text-outline">SPECIALTY: SWARM INTEL</span>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<a class="hover:text-primary-container transition-colors" href="#"><span class="material-symbols-outlined text-body-md">share</span></a>
+<a class="hover:text-primary-container transition-colors" href="#"><span class="material-symbols-outlined text-body-md">code</span></a>
+</div>
+</div>
+</div>
+<!-- Leader 2: Swaraj Borse -->
+<div class="p-6 rounded-xl border border-secondary/20 bg-surface-container/40 backdrop-blur-md relative overflow-hidden group hover:border-secondary transition-all">
+<div class="w-24 h-24 rounded-lg bg-surface-container-highest border border-secondary/40 flex items-center justify-center mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A dramatic executive portrait of Swaraj Borse, VP of Enterprise IT, situated inside a dark obsidian server infrastructure hub. The scene features ambient violet and magenta backlighting, sleek industrial server racks, and precise modern technical styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCun2Q7FQVUxO_gxFYDGr45aQDokZGg6PL-t0AVqxd5ChD51ug7ocsaBgIoYEtYk2_RPHfLX7rxNDxVEf3n5UvQgmFUw_qbC4eAE12W7Im-yFW0btywr2YpFeDToL6wEOW8FqJDhI-R_yutmAUQI-TV1fjQ7VbnsiO0Y1en7MTPC9Bf47A35RJ1sGP_TJc20gvJvkaM6Z3mjRY30hV-71zt2KnmAX2dIaZHa0o273oPGRMWkmCYHUgiIdwKDEG7LNHr3TPdHaWiLKVe"/>
+<div class="absolute inset-0 bg-secondary/10"></div>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Swaraj Borse</h3>
+<span class="font-label-mono text-caption text-secondary">CO-FOUNDER</span>
+</div>
+<div class="font-label-mono text-caption text-secondary mb-4">VP of Enterprise IT</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+              Cloud infrastructure veteran and distributed systems pioneer. Engineered mission-critical architectures for Fortune 100 leaders with strict zero-fail uptime thresholds.
+            </p>
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-mono text-caption text-outline">SPECIALTY: HIGH-THROUGHPUT INFRA</span>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<a class="hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-body-md">share</span></a>
+<a class="hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined text-body-md">code</span></a>
+</div>
+</div>
+</div>
+<!-- Leader 3: Rohit Kumhar -->
+<div class="p-6 rounded-xl border border-tertiary-container/20 bg-surface-container/40 backdrop-blur-md relative overflow-hidden group hover:border-tertiary-container transition-all">
+<div class="w-24 h-24 rounded-lg bg-surface-container-highest border border-tertiary-container/40 flex items-center justify-center mb-6 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A visionary portrait of Rohit Kumhar, Head of Talent Engineering at sarT, framed against deep cyan holographic geometric charts in a futuristic corporate laboratory. Crisp directional studio lighting accentuates a confident and analytical expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUYZFlfoLwo9slrpTGdr3LGxm8gdDQs_WzYbdDW3ej0dkDwQxMt6PJ_dxmybyIW3s5vCmXOiiZYt6SMESisd3e7JDGHmx7SzLGtr7K-pYDnJiKiK6Jqxr1aswqEcX_XM7ocCSw284cDl0PDCvvOv5aZ1iKK-L51b-Rn_NNlDZa1dH0mOaEd7ICRnhYEmXcJO1ccppQvpnOuTFvePvrMGumqgjr8yq_P5nYw-eUiLvT1I3xsMdN7xScFmjmUN8xkWzkVYUEwgU7DKQ8"/>
+<div class="absolute inset-0 bg-tertiary-container/10"></div>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Rohit Kumhar</h3>
+<span class="font-label-mono text-caption text-tertiary-container">EXECUTIVE LEAD</span>
+</div>
+<div class="font-label-mono text-caption text-tertiary-container mb-4">Head of Talent Engineering</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6 leading-relaxed">
+              FAANG interview mentor and senior full-stack lead. Has guided 500+ engineers into top-tier tech roles through advanced distributed system design and rigorous behavioral drills.
+            </p>
+<div class="pt-4 border-t border-outline-variant/20 flex items-center justify-between">
+<span class="font-label-mono text-caption text-outline">SPECIALTY: CAREER ACCELERATION</span>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<a class="hover:text-tertiary-container transition-colors" href="#"><span class="material-symbols-outlined text-body-md">share</span></a>
+<a class="hover:text-tertiary-container transition-colors" href="#"><span class="material-symbols-outlined text-body-md">code</span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== CONSULTATION INQUIRY SECTION ==================== -->
+<section class="py-24 px-6 md:px-16 max-w-[1440px] mx-auto relative" id="consultation">
+<div class="p-8 md:p-14 rounded-2xl border border-primary-container/30 bg-surface-container/70 backdrop-blur-2xl relative overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.8)]">
+<div class="absolute -right-20 -bottom-20 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl pointer-events-none"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Details -->
+<div class="lg:col-span-5 flex flex-col justify-between">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-outline-variant/30 bg-surface-container-low mb-4">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-mono text-caption text-primary tracking-wider uppercase">COMMISSION DIRECTIVE</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-4">Schedule an Architectural Briefing</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8 leading-relaxed">
+                Connect directly with our founding engineering partners to scope an autonomous agent engagement, cloud infrastructure modernization, or enterprise support contract.
+              </p>
+<!-- Security Checklist Badge -->
+<div class="space-y-3 font-label-mono text-caption text-on-surface-variant mb-8">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-body-md">shield</span>
+<span>AES-256 Encrypted Protocol Transmission</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-body-md">verified_user</span>
+<span>Mutual NDA Executed Prior to Technical Disclosure</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-body-md">timer</span>
+<span>Initial System Blueprint within 48 Hours</span>
+</div>
+</div>
+</div>
+<!-- Direct Channel -->
+<div class="p-4 rounded border border-outline-variant/30 bg-surface-container-lowest">
+<span class="font-label-mono text-caption text-outline">PRIORITY DISPATCH CHANNEL:</span>
+<div class="font-label-mono text-body-md text-primary font-bold mt-1">enterprise@sart-systems.ai</div>
+</div>
+</div>
+<!-- Right Form -->
+<div class="lg:col-span-7">
+<form class="space-y-6" onsubmit="event.preventDefault(); alert('Transmission Received: An executive architect will contact you within 2 business hours.');">
+<!-- Service Category Selector Chips -->
+<div>
+<label class="block font-label-mono text-caption text-on-surface-variant mb-3 uppercase tracking-wider">
+                  Target Engagement Domain(s)
+                </label>
+<div class="flex flex-wrap gap-2.5">
+<button class="service-chip px-3.5 py-2 rounded border border-primary-container bg-primary-container/10 text-primary-container font-label-mono text-caption active" type="button">
+                    [x] Agentic AI Development
+                  </button>
+<button class="service-chip px-3.5 py-2 rounded border border-outline-variant bg-surface-dim text-on-surface-variant font-label-mono text-caption hover:border-primary-container" type="button">
+                    [ ] Enterprise Cloud IT
+                  </button>
+<button class="service-chip px-3.5 py-2 rounded border border-outline-variant bg-surface-dim text-on-surface-variant font-label-mono text-caption hover:border-primary-container" type="button">
+                    [ ] Live Job Support
+                  </button>
+<button class="service-chip px-3.5 py-2 rounded border border-outline-variant bg-surface-dim text-on-surface-variant font-label-mono text-caption hover:border-primary-container" type="button">
+                    [ ] Interview Cracking
+                  </button>
+</div>
+</div>
+<!-- Input Row 1 -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-mono text-caption text-on-surface-variant mb-2">FULL NAME *</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container placeholder:text-outline/50 transition-colors" placeholder="Elena Rostova" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-mono text-caption text-on-surface-variant mb-2">WORK EMAIL *</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container placeholder:text-outline/50 transition-colors" placeholder="elena@enterprise.corp" required="" type="email"/>
+</div>
+</div>
+<!-- Input Row 2 -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-mono text-caption text-on-surface-variant mb-2">ORGANIZATION / ROLE</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container placeholder:text-outline/50 transition-colors" placeholder="VP of Cloud Engineering" type="text"/>
+</div>
+<div>
+<label class="block font-label-mono text-caption text-on-surface-variant mb-2">TARGET LAUNCH WINDOW</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container">
+<option>Immediate Execution (&lt; 14 Days)</option>
+<option>Q1 2025 Architecture</option>
+<option>Long-Term IT Modernization</option>
+<option>Individual Interview / Job Support</option>
+</select>
+</div>
+</div>
+<!-- Message Input -->
+<div>
+<label class="block font-label-mono text-caption text-on-surface-variant mb-2">PROJECT SCOPE &amp; OBJECTIVES</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded px-4 py-3 font-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container placeholder:text-outline/50 transition-colors" placeholder="Brief technical summary of required architecture, agent workflows, or talent acceleration needs..." rows="3"></textarea>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-4 rounded bg-primary-container text-surface-container-lowest font-headline-sm text-body-md font-bold hover:shadow-[0_0_24px_rgba(0,240,255,0.7)] transition-all duration-300 flex items-center justify-center gap-3" type="submit">
+<span>Transmit Specification</span>
+<span class="material-symbols-outlined text-body-md font-bold">send</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== FOOTER (Shared Component Anchor) ==================== -->
+<footer class="docked full-width bottom-0 bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-6 md:px-16 py-12 max-w-[1440px] mx-auto gap-6">
+<!-- Left: Logo & Legal -->
+<div class="flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+<a class="font-display text-headline-sm text-primary-container uppercase tracking-wider font-bold" href="#">
+          sarT
+        </a>
+<span class="hidden md:inline text-outline-variant">|</span>
+<p class="font-caption text-caption text-on-surface-variant">
+          © 2025 sarT Autonomous Systems Inc. All computation reserves held.
+        </p>
+</div>
+<!-- Center / Right: Operational Links -->
+<div class="flex flex-wrap justify-center items-center gap-6">
+<a class="text-primary-container font-label-mono text-caption hover:text-primary transition-colors duration-200" href="#">Core Architecture</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-caption transition-colors duration-200" href="#">Quantum Ops</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-caption transition-colors duration-200" href="#">Security Protocols</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-caption transition-colors duration-200" href="#">Telemetry Feeds</a>
+<a class="text-on-surface-variant hover:text-primary font-label-mono text-caption transition-colors duration-200" href="#">Legal Directive</a>
+<span class="px-2 py-0.5 rounded border border-primary-container/30 bg-primary-container/5 text-primary-container font-label-mono text-caption flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          System Status: NOMINAL
+        </span>
+</div>
+</div>
+</footer>
+<!-- ==================== MICRO INTERACTION SCRIPTS ==================== -->
+<script>
+    // Mechanical Split-Flap Cycling Simulation
+    const flapTerms = [
+      "AUTONOMOUS AI AGENTS",
+      "ENTERPRISE IT SYSTEMS",
+      "LIVE 1-ON-1 JOB SUPPORT",
+      "TECH INTERVIEW CRACKING"
+    ];
+    let currentIndex = 0;
+    const flapElement = document.getElementById("splitflap-text");
+
+    if (flapElement) {
+      setInterval(() => {
+        // Subtle flip animation trigger
+        flapElement.style.opacity = "0.3";
+        flapElement.style.transform = "rotateX(75deg)";
+        flapElement.style.transition = "all 0.18s ease-in";
+        
+        setTimeout(() => {
+          currentIndex = (currentIndex + 1) % flapTerms.length;
+          flapElement.textContent = flapTerms[currentIndex];
+          flapElement.style.transform = "rotateX(0deg)";
+          flapElement.style.opacity = "1";
+          flapElement.style.transition = "all 0.22s ease-out";
+        }, 200);
+      }, 3000);
+    }
+
+    // Dynamic Live Timestamp updater
+    function updateTelemetryClock() {
+      const el = document.getElementById('telemetry-timestamp');
+      if (el) {
+        const now = new Date();
+        const y = now.getUTCFullYear();
+        const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(now.getUTCDate()).padStart(2, '0');
+        const h = String(now.getUTCHours()).padStart(2, '0');
+        const min = String(now.getUTCMinutes()).padStart(2, '0');
+        const s = String(now.getUTCSeconds()).padStart(2, '0');
+        el.textContent = `${y}.${m}.${d} // ${h}:${min}:${s} UTC`;
+      }
+    }
+    setInterval(updateTelemetryClock, 1000);
+    updateTelemetryClock();
+
+    // Interactive Service Chip toggles
+    document.querySelectorAll('.service-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const isActive = chip.classList.contains('active');
+        if (isActive) {
+          chip.classList.remove('active', 'border-primary-container', 'bg-primary-container/10', 'text-primary-container');
+          chip.classList.add('border-outline-variant', 'bg-surface-dim', 'text-on-surface-variant');
+          chip.textContent = chip.textContent.replace('[x]', '[ ]');
+        } else {
+          chip.classList.add('active', 'border-primary-container', 'bg-primary-container/10', 'text-primary-container');
+          chip.classList.remove('border-outline-variant', 'bg-surface-dim', 'text-on-surface-variant');
+          chip.textContent = chip.textContent.replace('[ ]', '[x]');
+        }
+      });
+    });
+  </script>
+</body></html>

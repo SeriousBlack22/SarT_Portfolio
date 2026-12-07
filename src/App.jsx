@@ -483,12 +483,12 @@ export default function App() {
         <section id="founders" className="py-12 md:py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-7 md:mb-12">
-              <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">Two Minds, One Team · 6+ Years Combined Experience</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">Two Minds, One Team</p>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-heading text-slate-900 mb-2">
                 Meet Aman &amp; Swaraj — Both AI/ML Engineers
               </h2>
               <p className="text-slate-600 text-sm sm:text-base">
-                With <strong>3+ years of experience each (6+ years combined)</strong>, every project relies on both of us working together: Swaraj turns your business goals into a clear product plan, and Aman leads the deep technical architecture.
+                Every project relies on both of us working together: Swaraj turns your business goals into a clear product plan, and Aman leads the deep technical architecture.
               </p>
             </div>
 
@@ -504,9 +504,6 @@ export default function App() {
                       <div>
                         <h3 className="text-xl sm:text-2xl font-bold font-heading text-slate-900">Aman Gupta</h3>
                         <p className="text-xs sm:text-sm font-semibold text-blue-600">Technical Lead &amp; AI/ML Engineer</p>
-                        <span className="inline-block mt-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                          3+ Years Experience
-                        </span>
                       </div>
                     </div>
                     <a
@@ -559,9 +556,6 @@ export default function App() {
                       <div>
                         <h3 className="text-xl sm:text-2xl font-bold font-heading text-slate-900">Swaraj Borse</h3>
                         <p className="text-xs sm:text-sm font-semibold text-indigo-600">Technical Product Manager &amp; AI/ML Engineer</p>
-                        <span className="inline-block mt-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                          3+ Years Experience
-                        </span>
                       </div>
                     </div>
                     <a
@@ -893,7 +887,7 @@ export default function App() {
             Have a project or career goal in mind?
           </h2>
           <p className="text-slate-300 text-base max-w-xl mx-auto mb-8">
-            Book a free 15-minute chat with Swaraj &amp; Aman (6+ years combined AI/ML experience). Tell us what you need — we&apos;ll give you an honest, clear plan.
+            Book a free 15-minute chat with Swaraj &amp; Aman. Tell us what you need — we&apos;ll give you an honest, clear plan.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 mb-8">
@@ -948,7 +942,7 @@ export default function App() {
           <div className="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <div className="flex items-center gap-2.5">
               <img src="/logo-light.png" alt="sarT" className="h-5 w-auto object-contain" />
-              <span>· Aman Gupta &amp; Swaraj Borse · 6+ Yrs Combined Experience</span>
+              <span>· Aman Gupta &amp; Swaraj Borse · Steering Visions into Reality</span>
             </div>
             <div>swarajrborse22@gmail.com · amanaman70888@gmail.com · +91 74996 64465</div>
           </div>

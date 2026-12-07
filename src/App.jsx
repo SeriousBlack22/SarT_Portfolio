@@ -212,6 +212,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDemoIdx, setActiveDemoIdx] = useState(0);
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [activeFounderIdx, setActiveFounderIdx] = useState(0);
   const [showAllProjectsMobile, setShowAllProjectsMobile] = useState(false);
   const [projectFilter, setProjectFilter] = useState('all');
   const [contactOpen, setContactOpen] = useState(false);
@@ -492,9 +493,34 @@ export default function App() {
               </p>
             </div>
 
+            {/* Mobile: Segmented Founder Switcher */}
+            <div className="md:hidden grid grid-cols-2 gap-2 mb-4">
+              <button
+                onClick={() => setActiveFounderIdx(0)}
+                className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all ${
+                  activeFounderIdx === 0
+                    ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                    : 'bg-white text-slate-700 border-slate-200'
+                }`}
+              >
+                Aman Gupta (Tech Lead)
+              </button>
+              <button
+                onClick={() => setActiveFounderIdx(1)}
+                className={`py-2.5 px-3 rounded-xl text-xs font-semibold border transition-all ${
+                  activeFounderIdx === 1
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'bg-white text-slate-700 border-slate-200'
+                }`}
+              >
+                Swaraj Borse (Product PM)
+              </button>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {/* Aman */}
-              <Tilt3DCard className="p-6 sm:p-8 rounded-3xl border border-slate-200 bg-white shadow-luminous-card hover:shadow-luminous-glow flex flex-col justify-between">
+              <div className={activeFounderIdx === 0 ? 'block' : 'hidden md:block'}>
+              <Tilt3DCard className="h-full p-6 sm:p-8 rounded-3xl border border-slate-200 bg-white shadow-luminous-card hover:shadow-luminous-glow flex flex-col justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-4 sm:mb-5">
                     <div className="flex items-center gap-3.5 sm:gap-4">
@@ -544,9 +570,11 @@ export default function App() {
                   ))}
                 </div>
               </Tilt3DCard>
+              </div>
 
               {/* Swaraj */}
-              <Tilt3DCard className="p-6 sm:p-8 rounded-3xl border border-slate-200 bg-white shadow-luminous-card hover:shadow-luminous-glow flex flex-col justify-between">
+              <div className={activeFounderIdx === 1 ? 'block' : 'hidden md:block'}>
+              <Tilt3DCard className="h-full p-6 sm:p-8 rounded-3xl border border-slate-200 bg-white shadow-luminous-card hover:shadow-luminous-glow flex flex-col justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-4 mb-4 sm:mb-5">
                     <div className="flex items-center gap-3.5 sm:gap-4">
@@ -596,6 +624,7 @@ export default function App() {
                   ))}
                 </div>
               </Tilt3DCard>
+              </div>
             </div>
 
             {/* Compact 3-Step Delivery Bar */}
@@ -881,7 +910,7 @@ export default function App() {
       </main>
 
       {/* Final CTA & Footer */}
-      <footer className="py-16 bg-slate-900 text-white relative z-10">
+      <footer className="pt-14 pb-24 md:py-16 bg-slate-900 text-white relative z-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold font-heading mb-4">
             Have a project or career goal in mind?
@@ -914,7 +943,7 @@ export default function App() {
               className="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm inline-flex items-center gap-2 transition-all"
             >
               <Mail className="w-4 h-4 text-blue-400" />
-              <span>Email Both Founders</span>
+              <span>Email Us</span>
             </a>
           </div>
 
@@ -948,6 +977,26 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Sticky Mobile Bottom CTA Bar */}
+      <div className="md:hidden fixed bottom-3 inset-x-3 z-40 p-2 rounded-2xl bg-white/90 backdrop-blur-lg border border-slate-200/90 shadow-xl flex items-center gap-2">
+        <a
+          href="https://wa.me/917499664465"
+          target="_blank"
+          rel="noreferrer"
+          className="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+        >
+          <Phone className="w-3.5 h-3.5" />
+          <span>WhatsApp</span>
+        </a>
+        <button
+          onClick={() => { setSubmitted(false); setSendError(''); setContactOpen(true); }}
+          className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5"
+        >
+          <MessageSquare className="w-3.5 h-3.5" />
+          <span>Book a Call</span>
+        </button>
+      </div>
 
       {/* Contact Modal */}
       {contactOpen && (

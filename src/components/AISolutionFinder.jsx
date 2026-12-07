@@ -86,12 +86,13 @@ export default function AISolutionFinder({ onBookCall }) {
   const savedHoursPerYear = savedHoursPerWeek * 52;
 
   return (
-    <section className="py-12 md:py-20 bg-slate-900 text-white relative overflow-hidden">
-      {/* Soft glow accents */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-600/20 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-indigo-600/20 blur-3xl" />
+    <section className="py-6 md:py-20 bg-transparent md:bg-slate-900 text-white relative overflow-hidden">
+      <div className="mx-3 md:mx-0 rounded-3xl md:rounded-none bg-slate-900 py-10 px-4 sm:px-6 md:py-0 md:px-0 relative overflow-hidden shadow-xl md:shadow-none">
+        {/* Soft glow accents */}
+        <div className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-600/20 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-indigo-600/20 blur-3xl" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto md:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl mb-6 md:mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs font-semibold mb-3">
             <Sparkles className="w-3.5 h-3.5" />
@@ -245,6 +246,7 @@ export default function AISolutionFinder({ onBookCall }) {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

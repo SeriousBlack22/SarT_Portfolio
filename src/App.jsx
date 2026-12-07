@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Tilt3DCard, Neural3DOrb } from './components/Interactive3D';
+import { Tilt3DCard, Neural3DOrb, ScrollProgressBar, RevealSection } from './components/Interactive3D';
 import AISolutionFinder from './components/AISolutionFinder';
 import {
   ArrowRight,
@@ -214,7 +214,12 @@ export default function App() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [activeFounderIdx, setActiveFounderIdx] = useState(0);
   const [showAllProjectsMobile, setShowAllProjectsMobile] = useState(false);
+  const [revealedProjects, setRevealedProjects] = useState({});
   const [projectFilter, setProjectFilter] = useState('all');
+
+  const toggleProjectReveal = (id) => {
+    setRevealedProjects((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
   const [contactOpen, setContactOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -260,6 +265,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 relative overflow-x-hidden">
+      <ScrollProgressBar />
       {/* Subtle Architectural Grid & Soft Ambient Glow */}
       <div className="fixed inset-0 motion-grid-bg pointer-events-none z-0 opacity-70" />
       <div className="fixed inset-0 iridescent-mesh pointer-events-none z-0 opacity-80" />
@@ -311,8 +317,71 @@ export default function App() {
       </header>
 
       <main className="relative z-10">
-        {/* HERO SECTION — Elevated Studio Layout + Interactive Plain-English Demo */}
-        <section className="pt-8 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+        {/* MOBILE CINEMATIC 3D HERO STAGE (< lg) */}
+        <section className="lg:hidden bg-slate-950 text-white rounded-b-[2rem] shadow-2xl relative overflow-hidden pt-5 pb-9 px-4">
+          <div className="pointer-events-none absolute -top-20 -left-20 w-72 h-72 rounded-full bg-blue-600/25 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 -right-20 w-72 h-72 rounded-full bg-indigo-600/25 blur-3xl" />
+
+          <div className="relative z-10 max-w-xl mx-auto">
+            {/* Interactive 3D WebGL Core right at the top */}
+            <div className="rounded-2xl bg-slate-900/70 border border-slate-800/90 mb-5 overflow-hidden">
+              <Neural3DOrb className="h-44 w-full" />
+            </div>
+
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-[11px] font-semibold mb-4">
+              <Sparkles className="w-3 h-3 text-cyan-300" />
+              <span>sarT · Steering Visions into Reality</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl font-extrabold font-heading tracking-tight text-white leading-[1.12] mb-4">
+              We build{' '}
+              <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                AI, ML &amp; Deep Learning
+              </span>{' '}
+              systems that save businesses time.
+            </h1>
+
+            <p className="text-sm text-slate-300 leading-relaxed mb-6">
+              Built together by <strong>Aman Gupta</strong> &amp; <strong>Swaraj Borse</strong> (6+ yrs combined experience). Custom AI/ML models, automation, web apps &amp; 1-on-1 career support.
+            </p>
+
+            {/* Glass KPIs */}
+            <div className="grid grid-cols-3 gap-2.5 mb-6">
+              <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                <div className="text-lg font-extrabold font-heading text-cyan-300">6+ Yrs</div>
+                <div className="text-[10px] text-slate-400">Combined Exp</div>
+              </div>
+              <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                <div className="text-lg font-extrabold font-heading text-white">15+</div>
+                <div className="text-[10px] text-slate-400">Projects</div>
+              </div>
+              <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                <div className="text-lg font-extrabold font-heading text-white">10+</div>
+                <div className="text-[10px] text-slate-400">Companies</div>
+              </div>
+            </div>
+
+            {/* Dual CTAs */}
+            <div className="flex flex-col sm:flex-row gap-2.5">
+              <button
+                onClick={() => { setSubmitted(false); setSendError(''); setContactOpen(true); }}
+                className="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-transform"
+              >
+                <span>Hire Us for a Project</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <a
+                href="#work"
+                className="w-full py-3 rounded-xl bg-white/10 border border-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
+              >
+                <span>Explore Our Work</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* DESKTOP HERO SECTION (lg+) — Kept Crisp & Intact */}
+        <section className="hidden lg:block pt-20 pb-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Column: Clear Value Prop */}
@@ -482,7 +551,7 @@ export default function App() {
 
         {/* MEET AMAN & SWARAJ — Right near the top so visitors know who you are */}
         <section id="founders" className="py-12 md:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-7 md:mb-12">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">Two Minds, One Team</p>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-heading text-slate-900 mb-2">
@@ -659,12 +728,12 @@ export default function App() {
                 ))}
               </div>
             </div>
-          </div>
+          </RevealSection>
         </section>
 
         {/* WHAT WE DO — Clean Tab Switcher on Mobile, 2x2 Grid on Desktop */}
         <section id="what-we-do" className="py-12 md:py-20 bg-white border-y border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-6 md:mb-12">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">What We Do</p>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-heading text-slate-900 mb-2">
@@ -760,12 +829,12 @@ export default function App() {
                 );
               })}
             </div>
-          </div>
+          </RevealSection>
         </section>
 
         {/* OUR WORK — Clean Stack with "Show more" on Mobile, Full Grid on Desktop */}
         <section id="work" className="py-12 md:py-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-10">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">Our Portfolio</p>
@@ -822,14 +891,25 @@ export default function App() {
                           <span className="font-bold text-slate-900">The Problem: </span>
                           <span className="text-slate-600">{proj.problem}</span>
                         </div>
-                        <div className="p-3 rounded-2xl bg-blue-50/70 border border-blue-100">
+
+                        {/* Interactive Tap-to-Reveal on Mobile, Always visible on Desktop */}
+                        <button
+                          type="button"
+                          onClick={() => toggleProjectReveal(proj.id)}
+                          className="md:hidden w-full py-2 px-3 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 font-semibold text-xs flex items-center justify-between active:scale-[0.99] transition-all"
+                        >
+                          <span>{revealedProjects[proj.id] ? 'Hide Solution' : 'Tap to see how we solved it'}</span>
+                          <ArrowRight className={`w-3.5 h-3.5 transition-transform ${revealedProjects[proj.id] ? 'rotate-90' : ''}`} />
+                        </button>
+
+                        <div className={`${revealedProjects[proj.id] ? 'block' : 'hidden'} md:block p-3 rounded-2xl bg-blue-50/70 border border-blue-100`}>
                           <span className="font-bold text-slate-900">What We Built: </span>
                           <span className="text-slate-700">{proj.solution}</span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
+                    <div className={`${revealedProjects[proj.id] ? 'block' : 'hidden'} md:block mt-5 pt-4 border-t border-slate-100 space-y-2.5`}>
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-indigo-700">
                         <Users className="w-3.5 h-3.5" />
                         <span>Built Together · Aman &amp; Swaraj</span>
@@ -862,7 +942,7 @@ export default function App() {
                 </button>
               </div>
             )}
-          </div>
+          </RevealSection>
         </section>
 
         {/* INTERACTIVE AI SOLUTION FINDER */}
@@ -870,7 +950,7 @@ export default function App() {
 
         {/* TECH STACK */}
         <section id="tech" className="py-12 md:py-20 bg-white border-t border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <RevealSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-8 md:mb-12">
               <p className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1.5">Tools &amp; Tech Stack</p>
               <h2 className="text-2xl sm:text-4xl font-extrabold font-heading text-slate-900 mb-2">
@@ -905,7 +985,7 @@ export default function App() {
                 );
               })}
             </div>
-          </div>
+          </RevealSection>
         </section>
       </main>
 

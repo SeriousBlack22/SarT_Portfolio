@@ -71,7 +71,7 @@ export function RevealSection({ children, className = '', delay = 0 }) {
  * Borderless 3D Morphing Neural Torus-Knot + Particle Field (Three.js)
  * Floats seamlessly in the Hero without any rectangle box.
  */
-export function EditorialHero3D({ className = '', primaryHex = 0x6366f1, secondaryHex = 0x22d3ee }) {
+export function EditorialHero3D({ className = '', primaryHex = 0x10b981, secondaryHex = 0xfbbf24 }) {
   const mountRef = useRef(null);
   const pointerRef = useRef({ x: 0, y: 0 });
   const hoverRef = useRef(false);
@@ -90,172 +90,128 @@ export function EditorialHero3D({ className = '', primaryHex = 0x6366f1, seconda
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.z = 5.6;
+    camera.position.z = 5.4;
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
 
-    // 3-Point Studio Lighting for sleek metallic-emerald 3D depth
-    const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-    scene.add(ambient);
-
-    const keyLight = new THREE.DirectionalLight(0x34d399, 2.4);
-    keyLight.position.set(4, 5, 5);
-    scene.add(keyLight);
-
-    const rimLight = new THREE.PointLight(0xfbbf24, 3.2, 18);
-    rimLight.position.set(-4, -3, 3);
-    scene.add(rimLight);
-
-    const fillLight = new THREE.DirectionalLight(0x6ee7b7, 1.1);
-    fillLight.position.set(0, -4, 4);
-    scene.add(fillLight);
-
     const group = new THREE.Group();
     scene.add(group);
-
-    // Refined 3-Piece Rounded "sarT" S-Logo Sculpture
-    const extrudeSettings = {
-      depth: 0.44,
-      bevelEnabled: true,
-      bevelThickness: 0.08,
-      bevelSize: 0.06,
-      bevelSegments: 4,
-      curveSegments: 20,
-    };
-
-    // 1. Top sleek hook with smooth rounded inner & outer curves
-    const topShape = new THREE.Shape();
-    topShape.moveTo(-1.28, 0.24);
-    topShape.lineTo(-0.42, 1.38);
-    topShape.quadraticCurveTo(-0.30, 1.52, -0.10, 1.52);
-    topShape.lineTo(1.12, 1.52);
-    topShape.quadraticCurveTo(1.24, 1.52, 1.24, 1.40);
-    topShape.lineTo(1.24, 0.80);
-    topShape.quadraticCurveTo(1.24, 0.68, 1.12, 0.68);
-    topShape.lineTo(0.18, 0.68);
-    topShape.quadraticCurveTo(-0.14, 0.68, -0.34, 0.42);
-    topShape.lineTo(-0.56, 0.14);
-    topShape.quadraticCurveTo(-0.64, 0.04, -0.78, 0.04);
-    topShape.lineTo(-1.18, 0.04);
-    topShape.quadraticCurveTo(-1.34, 0.04, -1.28, 0.24);
-
-    // 2. Center floating diamond with crisp rounded corners
-    const midShape = new THREE.Shape();
-    midShape.moveTo(-0.74, -0.22);
-    midShape.lineTo(-0.22, 0.28);
-    midShape.quadraticCurveTo(-0.14, 0.36, -0.02, 0.36);
-    midShape.lineTo(0.68, 0.36);
-    midShape.quadraticCurveTo(0.80, 0.36, 0.72, 0.22);
-    midShape.lineTo(0.22, -0.28);
-    midShape.quadraticCurveTo(0.14, -0.36, 0.02, -0.36);
-    midShape.lineTo(-0.68, -0.36);
-    midShape.quadraticCurveTo(-0.80, -0.36, -0.74, -0.22);
-
-    // 3. Bottom mirrored hook
-    const botShape = new THREE.Shape();
-    botShape.moveTo(1.28, -0.24);
-    botShape.lineTo(0.42, -1.38);
-    botShape.quadraticCurveTo(0.30, -1.52, 0.10, -1.52);
-    botShape.lineTo(-1.12, -1.52);
-    botShape.quadraticCurveTo(-1.24, -1.52, -1.24, -1.40);
-    botShape.lineTo(-1.24, -0.80);
-    botShape.quadraticCurveTo(-1.24, -0.68, -1.12, -0.68);
-    botShape.lineTo(-0.18, -0.68);
-    botShape.quadraticCurveTo(0.14, -0.68, 0.34, -0.42);
-    botShape.lineTo(0.56, -0.14);
-    botShape.quadraticCurveTo(0.64, -0.04, 0.78, -0.04);
-    botShape.lineTo(1.18, -0.04);
-    botShape.quadraticCurveTo(1.34, -0.04, 1.28, -0.24);
-
-    // Holographic Wireframe Materials (hollow, laser-clean edges, zero opaque body)
-    const ghostMat = new THREE.MeshBasicMaterial({
-      color: 0x10b981,
-      transparent: true,
-      opacity: 0.05,
-    });
-    const midGhostMat = new THREE.MeshBasicMaterial({
-      color: 0xfbbf24,
-      transparent: true,
-      opacity: 0.06,
-    });
-    const edgeMat = new THREE.LineBasicMaterial({
-      color: 0x34d399,
-      transparent: true,
-      opacity: 0.9,
-    });
-    const midEdgeMat = new THREE.LineBasicMaterial({
-      color: 0xfbbf24,
-      transparent: true,
-      opacity: 0.95,
-    });
-
-    const sGroup = new THREE.Group();
-    [topShape, botShape].forEach((shape) => {
-      const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-      geo.translate(0, 0, -0.22);
-      sGroup.add(new THREE.Mesh(geo, ghostMat));
-      sGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 8), edgeMat));
-    });
-
-    const midGeo = new THREE.ExtrudeGeometry(midShape, extrudeSettings);
-    midGeo.translate(0, 0, -0.22);
-    sGroup.add(new THREE.Mesh(midGeo, midGhostMat));
-    sGroup.add(new THREE.LineSegments(new THREE.EdgesGeometry(midGeo, 8), midEdgeMat));
-
-    group.add(sGroup);
-
-    // 260 Floating neural particles
-    const count = 260;
-    const positions = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const r = 1.7 + Math.random() * 1.4;
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
-    }
-    const ptsGeo = new THREE.BufferGeometry();
-    ptsGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const ptsMat = new THREE.PointsMaterial({
-      color: 0x38bdf8,
-      size: 0.045,
-      transparent: true,
-      opacity: 0.85,
-    });
-    const points = new THREE.Points(ptsGeo, ptsMat);
-    group.add(points);
 
     let animId;
     let currentScale = 1;
     let time = 0;
 
+    // Shared ambient drifting particles
+    const ambCount = 160;
+    const ambPos = new Float32Array(ambCount * 3);
+    for (let i = 0; i < ambCount; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const r = 1.9 + Math.random() * 1.4;
+      ambPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      ambPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      ambPos[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const ambGeo = new THREE.BufferGeometry();
+    ambGeo.setAttribute('position', new THREE.BufferAttribute(ambPos, 3));
+    const ambMat = new THREE.PointsMaterial({
+      color: colorsRef.current.secondaryHex,
+      size: 0.04,
+      transparent: true,
+      opacity: 0.75,
+    });
+    const ambPoints = new THREE.Points(ambGeo, ambMat);
+    group.add(ambPoints);
+
+    // 3D Particle Sculpture sampled directly from /logo-icon.png
+    let logoPoints = null;
+    let basePositions = null;
+    let randomOffsets = null;
+    let hoverMix = 0;
+
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = '/logo-icon.png';
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const size = 140;
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, size, size);
+      const data = ctx.getImageData(0, 0, size, size).data;
+
+      const pts = [];
+      const cols = [];
+      const emerald = new THREE.Color(0x34d399);
+      const gold = new THREE.Color(0xfbbf24);
+
+      for (let y = 0; y < size; y += 2) {
+        for (let x = 0; x < size; x += 2) {
+          const idx = (y * size + x) * 4;
+          if (data[idx + 3] > 120) {
+            const px = ((x / size) - 0.5) * 3.1;
+            const py = -((y / size) - 0.5) * 3.1;
+            for (const zLayer of [-0.18, 0, 0.18]) {
+              pts.push(px, py, zLayer + (Math.random() - 0.5) * 0.06);
+              const isMid = py > -0.45 && py < 0.45;
+              const col = isMid ? gold : emerald;
+              cols.push(col.r, col.g, col.b);
+            }
+          }
+        }
+      }
+
+      basePositions = new Float32Array(pts);
+      randomOffsets = new Float32Array(pts.length);
+      for (let i = 0; i < pts.length; i++) {
+        randomOffsets[i] = (Math.random() - 0.5) * 1.4;
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts), 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cols), 3));
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.048,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.92,
+      });
+
+      logoPoints = new THREE.Points(geo, mat);
+      group.add(logoPoints);
+    };
+
     const animate = () => {
       animId = requestAnimationFrame(animate);
-      time += 0.01;
+      time += 0.016;
       const isHover = hoverRef.current;
-      const speed = isHover ? 0.016 : 0.0045;
       const scrollOffset = (window.scrollY || 0) * 0.0015;
 
-      sGroup.rotation.y += speed;
-      sGroup.rotation.x = Math.sin(time * 0.8) * 0.18;
-      points.rotation.y += speed * 0.4;
+      if (logoPoints && basePositions) {
+        hoverMix += ((isHover ? 1 : 0) - hoverMix) * 0.08;
+        const posArr = logoPoints.geometry.attributes.position.array;
+        for (let i = 0; i < posArr.length; i += 3) {
+          const wave = Math.sin(time * 2.2 + basePositions[i] * 2.0) * 0.035;
+          posArr[i] = basePositions[i] + randomOffsets[i] * hoverMix * 0.45;
+          posArr[i + 1] = basePositions[i + 1] + randomOffsets[i + 1] * hoverMix * 0.45;
+          posArr[i + 2] = basePositions[i + 2] + wave + randomOffsets[i + 2] * hoverMix * 0.9;
+        }
+        logoPoints.geometry.attributes.position.needsUpdate = true;
+        logoPoints.rotation.y = Math.sin(time * 0.7) * 0.35;
+      }
+      ambPoints.rotation.y += isHover ? 0.008 : 0.0025;
 
-      const targetScale = isHover ? 1.12 : 1 + Math.sin(time * 1.5) * 0.03;
+      const targetScale = isHover ? 1.08 : 1 + Math.sin(time * 1.5) * 0.025;
       currentScale += (targetScale - currentScale) * 0.07;
       group.scale.setScalar(currentScale);
 
-      group.rotation.x += (pointerRef.current.y * 0.55 + scrollOffset * 0.35 - group.rotation.x) * 0.06;
-      group.rotation.y += (pointerRef.current.x * 0.55 + scrollOffset * 0.5 - group.rotation.y) * 0.06;
-
-      edgeMat.color.setHex(isHover ? colorsRef.current.secondaryHex : 0x34d399);
-      midEdgeMat.color.setHex(isHover ? 0x34d399 : colorsRef.current.secondaryHex);
-      ghostMat.opacity = isHover ? 0.1 : 0.04;
-      midGhostMat.opacity = isHover ? 0.12 : 0.05;
-      ptsMat.color.setHex(colorsRef.current.secondaryHex);
+      group.rotation.x += (pointerRef.current.y * 0.45 + scrollOffset * 0.25 - group.rotation.x) * 0.06;
+      group.rotation.y += (pointerRef.current.x * 0.45 + scrollOffset * 0.4 - group.rotation.y) * 0.06;
 
       renderer.render(scene, camera);
     };

@@ -288,12 +288,12 @@ export default function App() {
         <section className="relative pt-8 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
-              {/* Borderless 3D Sculptural AI Core */}
+              {/* Borderless 3D Particle sarT "S" Core */}
               <div className="lg:col-span-5 lg:order-2 relative">
                 <EditorialHero3D
                   primaryHex={theme.threePrimary}
                   secondaryHex={theme.threeSecondary}
-                  className="h-[240px] sm:h-[340px] lg:h-[460px] w-full"
+                  className="h-[250px] sm:h-[340px] lg:h-[460px] w-full"
                 />
               </div>
 
